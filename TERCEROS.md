@@ -15,8 +15,8 @@ publicar el programa como código abierto ni a permitir obras derivadas.
 
 | Paquete | Versión | Licencia | Notas |
 |---|---|---|---|
-| Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Diagnostics | 11.3.6 | MIT | `Avalonia.Diagnostics` se excluye en Release |
-| Avalonia.Fonts.Inter | 11.3.6 | MIT (paquete) · **SIL OFL 1.1** (tipografía Inter) | Redistribución libre; hay que conservar el aviso de copyright de la fuente |
+| Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent | 12.2.1 | MIT | |
+| Avalonia.Fonts.Inter | 12.2.1 | MIT (paquete) · **SIL OFL 1.1** (tipografía Inter) | Redistribución libre; hay que conservar el aviso de copyright de la fuente |
 | CommunityToolkit.Mvvm | 8.4.0 | MIT | |
 | Microsoft.Extensions.DependencyInjection | 10.0.3 | MIT | |
 
@@ -29,7 +29,7 @@ Sin dependencias externas: solo la biblioteca base de .NET (`HttpClient`, `Clien
 
 | Componente | Licencia | Cómo se usa |
 |---|---|---|
-| .NET 9 | MIT | Runtime incluido en los paquetes autocontenidos |
+| .NET 10 | MIT | Runtime incluido en los paquetes autocontenidos |
 
 ## 3. Marcas y logotipos
 
