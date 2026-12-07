@@ -308,14 +308,20 @@ pantalla entera, exactamente como siempre.
 
 Con varios eventos activos, la del **principal**, igual que el logo de la cabecera.
 
-**La franja mide 96 px de alto** (`MedidasTablon.AltoTira`) y la imagen se ajusta dentro sin
-deformarse. La medida recomendada al cargarla es **1920 × 96** —o el doble para un 4K—, y con ella la
-tira la llena de borde a borde; con otra proporción queda centrada con fondo a los lados.
+**La franja mide la vigésima parte del ancho de la pantalla** (`MedidasTablon.AltoTira`): 96 px en
+un televisor Full HD y 68 en uno de 1366 × 768. Es lo que pide a todo el ancho la medida que se
+recomienda al cargarla, **1920 × 96** —o el doble para un 4K—, y con ella la tira la llena de borde a
+borde; con otra proporción queda centrada con fondo a los lados. Al principio medía 96 px siempre, y
+en una pantalla estrecha la imagen no llenaba el alto: el hueco sobrante se lo quitaba a los tatamis
+para nada.
 
-**Esos 96 px los ceden los tatamis**, y por eso la letra baja con la tira puesta: toda la tabla de
-§3.6, el suelo incluido, se multiplica por `MedidasTablon.EscalaConTira` (algo menos del 91 %). Sin
-eso la cuarta fila de cada tatami se saldría por abajo, que es justo lo que la tabla evita. Los
-botones − y + siguen igual, sobre ese tamaño.
+**Ese alto lo ceden los tatamis**, y por eso la letra baja con la tira puesta: toda la tabla de §3.6,
+el suelo incluido, se multiplica por `MedidasTablon.EscalaConTira`. Esa escala es la proporción en que
+se quedan las FILAS —el marco y el título de cada tatami no encogen—, y sale del alto real de la
+pantalla y de los tatamis de la página: en Full HD con cuatro tatamis, un 88 %; en un televisor de
+768 px, un 86 %. Con una regla fija (96 px sobre 1080) la letra bajaba menos que la fila, y
+en pantallas pequeñas la ronda se montaba sobre la fila siguiente. Los botones − y + siguen igual,
+sobre ese tamaño.
 
 **Cómo se entera de un cambio.** Se pregunta al servidor al leer el evento —también cuando se guarda su
 configuración, que llega como aviso— y en cada repaso de §5.2. La pregunta lleva la marca (ETag) de la
