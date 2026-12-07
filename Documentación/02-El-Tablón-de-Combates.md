@@ -291,6 +291,41 @@ Lo que se elija **se guarda solo**, un par de segundos después de la última pu
 con los nombres recortados otra vez. También responden las teclas **−** y **+**, las del teclado
 numérico y las de la fila de arriba.
 
+### 3.7 La tira de patrocinadores
+
+Abajo, a todo el ancho, como el pie de patrocinadores de los informes en PDF. **Solo sale si el
+evento la tiene activada**: casilla «Patrocinadores en las pantallas de combates», en la sección
+«Pantallas de sala» del formulario del evento en JudoAdministración. Sin ella el tablón ocupa la
+pantalla entera, exactamente como siempre.
+
+**Qué imagen sale lo decide el servidor**, no la pantalla, y en este orden:
+
+1. la del **evento**, si se ha cargado una en su formulario;
+2. si no, la **del servidor**, que se pone en JudoAdministración, Configuración → Diseño →
+   «Patrocinadores en las pantallas» (es un archivo, `sponsors-pantalla.png`, en la carpeta de
+   imágenes del servidor);
+3. si tampoco hay, ninguna, y el tablón se queda como si estuviera desactivada.
+
+Con varios eventos activos, la del **principal**, igual que el logo de la cabecera.
+
+**La franja mide 96 px de alto** (`MedidasTablon.AltoTira`) y la imagen se ajusta dentro sin
+deformarse. La medida recomendada al cargarla es **1920 × 96** —o el doble para un 4K—, y con ella la
+tira la llena de borde a borde; con otra proporción queda centrada con fondo a los lados.
+
+**Esos 96 px los ceden los tatamis**, y por eso la letra baja con la tira puesta: toda la tabla de
+§3.6, el suelo incluido, se multiplica por `MedidasTablon.EscalaConTira` (algo menos del 91 %). Sin
+eso la cuarta fila de cada tatami se saldría por abajo, que es justo lo que la tabla evita. Los
+botones − y + siguen igual, sobre ese tamaño.
+
+**Cómo se entera de un cambio.** Se pregunta al servidor al leer el evento —también cuando se guarda su
+configuración, que llega como aviso— y en cada repaso de §5.2. La pregunta lleva la marca (ETag) de la
+tira que ya se tiene, y si no ha cambiado el servidor contesta un 304 vacío: diez pantallas
+preguntando cada medio minuto no mueven un solo PNG por la red mientras nadie toque nada. Hace falta
+el repaso porque la del servidor es un archivo y cambiarla no avisa a nadie.
+
+Un fallo al pedirla deja la que hubiera, y un servidor anterior a la tira contesta 404, que el tablón
+toma como «sin tira».
+
 ---
 
 ## 4. Las dos páginas y la rotación
@@ -498,7 +533,8 @@ cosas que en el crono existen y aquí no hacen falta:
 
 Tampoco genera PDF, ni suena, ni guarda imágenes: la portada del campeonato es cosa del marcador del
 tatami, que la enseña entre combates. Aquí no hay hueco donde ponerla, porque no hay ni un momento en
-el que la pantalla no esté enseñando combates.
+el que la pantalla no esté enseñando combates. Lo único que se le parece es la tira de patrocinadores
+de §3.7, que va en su franja y no le quita el sitio a ningún combate.
 
 ---
 
