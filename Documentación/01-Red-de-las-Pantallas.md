@@ -350,8 +350,9 @@ todo pasa por la API, igual que en los puestos de administración y en los marca
 
 Tráfico de una pantalla, completo: peticiones **GET** al 8443 y **un** WebSocket a
 `wss://judo-server:8443/ws/eventos/{id}`, por donde llegan los avisos de que algo ha cambiado. **No
-hay una sola escritura**: ni POST, ni PUT, ni DELETE (el cliente de esta aplicación no tiene esos
-verbos, ver [`ClienteApi.cs`](../JudoCombates.Client/ClienteApi.cs)). Es la aplicación de la familia
+hay una sola escritura de datos**: lo único que manda, desde la 1.0.0.30, es la contestación a «Comprobar
+estado» de Judo Administración, que el servidor no guarda (ver
+[`ClienteApi.cs`](../JudoCombates.Client/ClienteApi.cs)). Es la aplicación de la familia
 con la superficie más pequeña contra el servidor.
 
 ---
